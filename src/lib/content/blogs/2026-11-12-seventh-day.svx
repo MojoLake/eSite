@@ -4,7 +4,7 @@ date: "2026-11-12"
 summary: ""
 tags: []
 category: "Computers"
-published: true
+published: false
 ---
 
 Adding some Grafana graphs.
