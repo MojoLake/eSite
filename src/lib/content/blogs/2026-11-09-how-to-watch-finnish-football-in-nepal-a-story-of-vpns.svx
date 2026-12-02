@@ -3,6 +3,7 @@ title: "How to watch football in Nepal and what it thought me about computer net
 date: "2026-11-09"
 summary: ""
 tags: []
+category: "Computers"
 published: true
 ---
 

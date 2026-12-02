@@ -1,171 +1,27 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-
+  import { page } from "$app/state";
   import "../app.css";
   let { children } = $props();
-
-  import { fade } from "svelte/transition";
-
-  import Icon from "$lib/components/Icon.svelte";
-  import NavList from "$lib/components/NavList.svelte";
-  import Contact from "$lib/components/Contact.svelte";
-  import Footnote from "$lib/components/Footnote.svelte";
-  import Yellow from "$lib/components/Yellow.svelte";
-
-  const initialDesktop = browser
-    ? window.matchMedia("(min-width: 777px)").matches
-    : false;
-
-  let desktop = $state(initialDesktop);
-  let navbar_open = $state(false);
-
-  const handleMenuClick = () => {
-    navbar_open = !navbar_open;
-  };
-
-  const handleNameClick = () => {
-    navbar_open = false;
-  };
-
-  const desktop_hamburger_size = 50;
-  const mobile_hamburger_size = 28;
-
-  let hamburger_size = $derived(
-    desktop ? desktop_hamburger_size : mobile_hamburger_size
-  );
-
-  $effect(() => {
-    const mql = window.matchMedia("(min-width: 777px)");
-
-    desktop = mql.matches;
-
-    const handler = (e: MediaQueryListEvent) => {
-      desktop = e.matches;
-    };
-
-    mql.addEventListener("change", handler);
-
-    return () => mql.removeEventListener("change", handler);
-  });
 </script>
 
-<main>
-  <nav class="nav">
-    <a href="/" onclick={handleNameClick}>
-      {#if navbar_open}
-        <p class="elias">elias<Yellow>&nbsp;simojoki</Yellow></p>
-      {:else}
-        <p class="elias"><Yellow>elias</Yellow> simojoki</p>
-      {/if}
-    </a>
+<svelte:head>
+  <title>Elias Simojoki</title>
+  <meta name="description" content="Into computers, mathematics and philosophy. Writing and projects by Elias Simojoki." />
+</svelte:head>
 
-    <button
-      class="menu-button"
-      onclick={handleMenuClick}
-      aria-expanded={navbar_open}
-      aria-label={navbar_open ? "Close menu" : "Open menu"}
-    >
-      {#if navbar_open}
-        <Icon
-          style="color: var(--secondary-text-colour)"
-          name="ex"
-          size={hamburger_size}
-        />
-      {:else}
-        <Icon name="hamburger" size={hamburger_size} />
-      {/if}
-    </button>
+<div class="site">
+  <nav aria-label="Main navigation">
+    <a href="/" aria-current={page.url.pathname === "/" ? "page" : undefined}>Home</a>
+    <a href="/me" aria-current={page.url.pathname === "/me" ? "page" : undefined}>Me</a>
+    <a href="/blogs" aria-current={page.url.pathname.startsWith("/blogs") ? "page" : undefined}>Blog index</a>
+    <a href="/resources" aria-current={page.url.pathname === "/resources" ? "page" : undefined}>Stuff I like</a>
   </nav>
-
-  <!-- We have to check whether the navbar is open or not. -->
-  <div class="content-shell">
-    {#if navbar_open}
-      <div class="nav-overlay" transition:fade={{ duration: 100 }}>
-        <NavList variant="mobile" onClick={handleNameClick} />
-      </div>
-    {/if}
-
-    <div class="page-content" aria-hidden={navbar_open}>
-      {@render children?.()}
-    </div>
-  </div>
-  <Contact />
-  <Footnote />
-</main>
-
-<style>
-  :global(html, body) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-  }
-
-  :global(body) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    color: var(--primary-text-colour);
-    background-color: var(--background-colour);
-  }
-
-  main {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  :global(a) {
-    color: var(--primary-text-colour);
-  }
-
-  .content-shell {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-  }
-
-  .page-content {
-    height: 100%;
-  }
-
-  .menu-button {
-    color: var(--primary-title-colour);
-    background: none;
-    border: none;
-    display: flex;
-    margin: 1rem;
-
-    anchor-name: --hamb;
-  }
-
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-    max-width: 60rem;
-
-    margin: 0 auto;
-  }
-
-  .elias {
-    margin: 1rem;
-    font-size: 1.2rem;
-    color: var(--primary-title-colour);
-  }
-
-  @media (min-width: 777px) {
-    .elias {
-      font-size: 2rem;
-    }
-  }
-
-  .nav-overlay {
-    position: absolute;
-    inset: 0;
-    background-color: var(--background-colour);
-    z-index: 10;
-  }
-</style>
+  <main>{@render children()}</main>
+  <footer>
+    <a href="mailto:simo.simojoki@gmail.com">Email</a>
+    <a href="https://github.com/MojoLake">GitHub</a>
+    <a href="https://www.linkedin.com/in/elias-simojoki/">LinkedIn</a>
+    <a href="https://x.com/elias_simojoki">X</a>
+    <a href="/publickey">PGP</a>
+  </footer>
+</div>

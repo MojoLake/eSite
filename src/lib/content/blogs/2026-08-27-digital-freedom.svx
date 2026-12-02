@@ -3,6 +3,7 @@ title: "How to gain digital freedom?"
 date: "2026-08-27"
 summary: ""
 tags: []
+category: "Philosophy & everyday life"
 published: true
 ---
 

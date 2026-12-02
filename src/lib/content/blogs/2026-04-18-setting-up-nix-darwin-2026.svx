@@ -3,6 +3,7 @@ title: "Setting up Nix-darwin in 2026"
 date: "2026-04-18"
 summary: "Quick tutorial on setting up Nix-darwin"
 tags: []
+category: "Computers"
 published: true
 ---
 

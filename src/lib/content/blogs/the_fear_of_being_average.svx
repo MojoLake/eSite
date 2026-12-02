@@ -4,6 +4,7 @@ date: '2026-03-08'
 summary: How to live a fulfilling life.
 tags:
 - life
+category: "Philosophy & everyday life"
 published: true
 selected: true
 substack_uploaded: true

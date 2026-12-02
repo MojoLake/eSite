@@ -3,6 +3,7 @@ title: "Do hard things - it is literally the only that matters"
 date: "2026-05-25"
 summary: ""
 tags: []
+category: "Philosophy & everyday life"
 published: true
 ---
 

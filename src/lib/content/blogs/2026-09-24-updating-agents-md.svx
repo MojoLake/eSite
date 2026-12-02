@@ -3,6 +3,7 @@ title: "updating agents md"
 date: "2026-09-24"
 summary: ""
 tags: []
+category: "Computers"
 published: true
 ---
 

@@ -1,216 +1,42 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { fade } from "svelte/transition";
   import ListComponent from "$lib/components/ListComponent.svelte";
-  import Yellow from "$lib/components/Yellow.svelte";
-
   let { data } = $props();
-  const { posts, projects } = data;
-
-  let showHeader = $state(false);
-  let showContent = $state(false);
-
-  onMount(() => {
-    // Show header immediately to trigger the transition
-    showHeader = true;
-
-    // Show content after header animation completes
-    setTimeout(() => {
-      showContent = true;
-    }, 1300);
-  });
 </script>
 
-<div class="home">
-  {#if showHeader}
-    <div class="header-container">
-      <h1>
-        hi! i'm <span style="color: var(--secondary-text-colour)">elias</span>,
-      </h1>
+<svelte:head>
+  <script src="/post-order.js" defer></script>
+</svelte:head>
 
-      <div class="about-section">
-        <img src="/IMG_4668.jpeg" alt="Elias" class="profile-photo" />
+<header>
+  <h1>Elias Simojoki</h1>
+  <p>Into computers, mathematics and philosophy.</p>
+</header>
 
-        <div class="about-text">
-          <p>
-            a Software Engineering intern at
-            <a
-                href="https://databricks.com"
-                target="_blank"
-                rel="noopener noreferrer"><Yellow>Databricks</Yellow></a>
-            and a mathematics student at
-            <a
-              href="https://www.aalto.fi/en"
-              target="_blank"
-              rel="noopener noreferrer"><Yellow>Aalto University</Yellow></a
-            > with a background in competitive programming (NCPC winner, IOI team
-            🇫🇮).
-            Previously I worked at
-            <a
-              href="https://hamina.com"
-              target="_blank"
-              rel="noopener noreferrer"><Yellow>Hamina Wireless</Yellow></a
-            >
-            as a machine learning engineer.
-          </p>
-          <p>
-            Recently I've been excited about <a href="/rejection-therapy"
-              ><Yellow>talking to strangers</Yellow></a
-            >, being more social and overall living a less predictable life that
-            way!
-          </p>
-        </div>
-      </div>
-    </div>
-  {/if}
-
-  {#if showContent}
-    <div class="content-container" in:fade={{ duration: 1000 }}>
-      <div class="column">
-        <h3><a href="/blogs" class="section-link">Selected Writing</a></h3>
-        <ListComponent
-          items={posts}
-          basePath="blogs"
-          itemType="post"
-          showCount={-1}
-        />
-        <a href="/blogs" class="all-posts-link">All posts →</a>
-      </div>
-      <div class="column">
-        <h3><a href="/projects" class="section-link">Projects</a></h3>
-        <ListComponent
-          items={projects}
-          basePath="projects"
-          itemType="project"
-          showCount={-1}
-        />
-      </div>
-    </div>
-  {:else}
-    <div class="content-container" style="opacity: 0;">
-      <div class="column">
-        <h3><a href="/blogs" class="section-link">Selected Writing</a></h3>
-        <ListComponent
-          items={posts}
-          basePath="blogs"
-          itemType="post"
-          showCount={5}
-        />
-        <a href="/blogs" class="all-posts-link">All posts →</a>
-      </div>
-      <div class="column">
-        <h3><a href="/projects" class="section-link">Projects</a></h3>
-        <ListComponent
-          items={projects}
-          basePath="projects"
-          itemType="project"
-          showCount={5}
-        />
-      </div>
-    </div>
-  {/if}
+<div class="writing">
+  <section aria-labelledby="selected">
+    <h2 id="selected">Selected Writing</h2>
+    <ListComponent items={data.selectedPosts} basePath="blogs" />
+  </section>
+  <section id="chronological-posts" aria-labelledby="all-posts">
+    <h2 id="all-posts">All posts <span>— <button id="post-order" type="button" aria-label="Show oldest posts first" disabled>newest first</button></span></h2>
+    <ListComponent items={data.posts} basePath="blogs" showDates />
+  </section>
+  <section aria-labelledby="projects">
+    <h2 id="projects">Project writeups</h2>
+    <ListComponent items={data.projects} basePath="projects" />
+  </section>
 </div>
 
 <style>
-  h1 {
-    text-align: center;
-    font-size: 4rem;
-    white-space: normal;
-    overflow-wrap: break-word;
-    color: var(--primary-title-colour);
-  }
-
-  .home {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 50rem;
-    margin: 2rem auto;
-  }
-
-  .header-container {
-    width: 100%;
-  }
-
-  .about-section {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-    margin: 2rem 1rem;
-  }
-
-  .profile-photo {
-    flex-shrink: 0;
-    width: 200px;
-    height: 200px;
-    border-radius: 0;
-    object-fit: cover;
-  }
-
-  .about-text {
-    font-size: 1.2rem;
-  }
-
-  .about-text p {
-    margin: 0 0 1rem 0;
-    line-height: 1.6;
-  }
-
-  .about-text p:last-child {
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 600px) {
-    .about-section {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .about-text {
-      text-align: center;
-    }
-  }
-
-  .content-container {
-    display: flex;
-    gap: 3rem;
-    margin: 4rem auto;
-    width: 100%;
-  }
-
-  .column {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .column h3 {
-    margin-bottom: 1rem;
-  }
-
-  .section-link {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .section-link:hover {
-    text-decoration: underline;
-  }
-
-  .all-posts-link {
-    display: inline-block;
-    margin: 1rem 0.5rem 0;
-    color: var(--secondary-text-colour);
-    text-decoration: none;
-  }
-
-  .all-posts-link:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 600px) {
-    .content-container {
-      flex-direction: column;
-      gap: 2rem;
-    }
+  header { margin-bottom: 3rem; }
+  header p { margin-bottom: 0; }
+  .writing { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 2rem; }
+  h2 { margin: 0 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule-colour); }
+  h2 span { font-size: 0.75rem; font-weight: normal; }
+  button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-underline-offset: 0.2em; }
+  button:hover { text-decoration: underline; }
+  button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  @media (max-width: 800px) {
+    .writing { grid-template-columns: 1fr; }
   }
 </style>

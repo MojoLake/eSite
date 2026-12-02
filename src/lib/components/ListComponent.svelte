@@ -1,47 +1,28 @@
 <script lang="ts">
-  let { items, basePath, itemType = "item", showCount = -1 } = $props();
-  let displayItems = $derived(
-    showCount === -1 ? items : items.slice(0, showCount),
-  );
+  type Item = { slug: string; title: string; date?: string };
+  let { items, basePath, showCount = -1, showDates = false }: {
+    items: Item[];
+    basePath: string;
+    itemType?: string;
+    showCount?: number;
+    showDates?: boolean;
+  } = $props();
+  let displayItems = $derived(showCount === -1 ? items : items.slice(0, showCount));
 </script>
 
-<div class="main">
+<ul class="post-list">
   {#each displayItems as item}
-    <a href={`/${basePath}/${item.slug}`} class="{itemType}-link">
-      <div class={itemType}>
-        <h3 class="{itemType}-title">
-          {item.title}
-        </h3>
-        {item.summary}
-      </div>
-    </a>
+    <li>
+      {#if showDates && item.date}
+        <time datetime={item.date}>{item.date.slice(0, 10)}</time>
+      {/if}
+      <a href={`/${basePath}/${item.slug}`}>{item.title}</a>
+    </li>
   {/each}
-</div>
+</ul>
 
 <style>
-  .main {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 0 0.5rem;
-  }
-
-  .post-link,
-  .project-link,
-  .item-link {
-    text-decoration: none;
-  }
-
-  .post-link:hover,
-  .project-link:hover,
-  .item-link:hover {
-    text-decoration: underline;
-  }
-
-  .post-title,
-  .project-title,
-  .item-title {
-    color: var(--secondary-text-colour);
-  }
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  li + li { margin-top: 1rem; }
+  time { display: block; font-size: 0.75rem; margin-bottom: 0.15rem; }
 </style>

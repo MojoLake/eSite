@@ -3,6 +3,7 @@ title: "Sleep is more important than anything"
 date: "2025-10-27"
 summary: "I try to convince you to really, really put effort into getting quality sleep."
 tags: ["intro", "svelte"]
+category: "Health"
 published: true
 selected: true
 ---

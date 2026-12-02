@@ -3,6 +3,7 @@ title: "Say hi to your neighbour"
 date: "2026-02-15"
 summary: "Short story of neighbourly kindness"
 tags: ["life"]
+category: "People"
 published: true
 selected: true
 ---

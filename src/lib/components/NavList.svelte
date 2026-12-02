@@ -11,7 +11,6 @@
     { text: "eLias", href: "/" },
     { text: "eBlogs", href: "/blogs" },
     { text: "eProjects", href: "/projects" },
-    { text: "100 Rejections", href: "/rejection-therapy" },
     { text: "eResources", href: "/resources" },
   ];
 </script>

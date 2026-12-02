@@ -7,6 +7,7 @@ export type PostMeta = {
   date: string;
   summary?: string;
   tags?: string[];
+  category?: string;
   language?: PostLanguage;
   kind?: PostKind;
   published?: boolean;
@@ -41,12 +42,13 @@ const loadAllPostsOnce = (): PostMeta[] => {
       date,
       summary,
       tags,
+      category,
       language,
       kind,
       published = false,
       selected = false
     } = mod.metadata || {}; // assume not published if not marked
-    return { slug, title, date, summary, tags, language, kind, published, selected } satisfies PostMeta;
+    return { slug, title, date, summary, tags, category, language, kind, published, selected } satisfies PostMeta;
   })
   .filter(p => p.title && p.date && p.published !== false)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -61,11 +63,9 @@ export const getAllPosts = (): PostMeta[] => {
 }
 
 export const getPost = async (slug: string): Promise<Post | null> => {
-  console.log(`Slug inside getPost: ${slug}`);
   const modules = import.meta.glob('/src/lib/content/blogs/**/*.svx');
   const loader = modules[`/src/lib/content/blogs/${slug}.svx`];
   if (!loader) {
-    console.log("Loader not found...");
     return null;
   }
   const mod: any = await loader();
