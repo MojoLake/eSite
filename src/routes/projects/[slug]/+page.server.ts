@@ -12,5 +12,7 @@ export const load: PageServerLoad = async ({ params }) => {
     slug: params.slug,
     title: post.project_meta.title,
     summary: post.project_meta.summary ?? '',
+    liveUrl: post.project_meta.liveUrl ?? '',
+    githubUrl: post.project_meta.githubUrl ?? '',
   }
 }
