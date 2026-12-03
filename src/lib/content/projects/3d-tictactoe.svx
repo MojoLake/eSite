@@ -6,3 +6,5 @@ liveUrl: "https://3dtictactoe.xyz/"
 githubUrl: "https://github.com/MojoLake/3D-TicTacToe-Gravity"
 published: true
 ---
+
+![3D Tic-Tac-Toe gameplay](/3d-tictactoe.png)
