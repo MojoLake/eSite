@@ -7,3 +7,5 @@ liveUrl: "https://1reply.xyz/"
 githubUrl: "https://github.com/MojoLake/1reply"
 published: true
 ---
+
+![1Reply gameplay](/1reply.png)
