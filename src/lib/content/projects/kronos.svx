@@ -5,6 +5,4 @@ summary: "Automating property maintenance by generating photorealistic 3D models
 published: true
 ---
 
-Automated property maintenance pipeline that processes drone footage to create photorealistic 3D models using Gaussian splatting. The system then automatically compares models over time to detect structural differences and identify maintenance issues.
-
 ![Turunlinna](/turunlinna.png)

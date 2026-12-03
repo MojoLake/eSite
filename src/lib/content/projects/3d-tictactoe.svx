@@ -6,5 +6,3 @@ liveUrl: "https://3dtictactoe.xyz/"
 githubUrl: "https://github.com/MojoLake/3D-TicTacToe-Gravity"
 published: true
 ---
-
-A 4×4×4 three-dimensional tic-tac-toe game with gravity mechanics.
