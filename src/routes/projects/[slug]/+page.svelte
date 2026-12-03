@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Component } from "svelte";
+  import Summary from "$lib/components/Summary.svelte";
   let { data } = $props();
   const modules = import.meta.glob<{ default: Component }>("$lib/content/projects/*.svx", { eager: true });
   let Content = $derived(modules[`/src/lib/content/projects/${data.slug}.svx`].default);
@@ -8,7 +9,7 @@
 <svelte:head><title>{data.title} — Elias Simojoki</title></svelte:head>
 <article>
   <h1>{data.title}</h1>
-  {#if data.summary}<p>{data.summary}</p>{/if}
+  <Summary text={data.summary} />
   {#if data.liveUrl || data.githubUrl}
     <p class="project-links">
       {#if data.liveUrl}<a href={data.liveUrl}>Live</a>{/if}
