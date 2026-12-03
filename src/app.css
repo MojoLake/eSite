@@ -37,5 +37,5 @@ code { font-family: inherit; }
 :not(pre) > code { color: var(--secondary-text-colour); }
 @media (max-width: 600px) {
   .site { padding: 2rem 1.25rem; }
-  nav { gap: 0.5rem; }
+  nav { justify-content: space-between; gap: 0.5rem 0.75rem; font-size: 0.9rem; }
 }
