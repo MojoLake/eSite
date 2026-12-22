@@ -36,10 +36,6 @@
   <section aria-labelledby="quotes">
     <h2 id="quotes">Quotes</h2>
     <blockquote>
-      <p>"True heroism is being strong enough to be kind"</p>
-      <footer>— Pikku Myy (Tove Jansson)</footer>
-    </blockquote>
-    <blockquote>
       <p>"In difficult times carry something beautiful in your heart."</p>
       <footer>— Pascal</footer>
     </blockquote>
