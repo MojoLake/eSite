@@ -10,12 +10,17 @@ fi
 
 source .deploy.config
 
+if [[ "$HOST" != ecore || "$APP_DIR" != /srv/esite ]]; then
+  echo "Expected HOST=ecore and APP_DIR=/srv/esite in .deploy.config" >&2
+  exit 1
+fi
+
 echo "Building locally..."
 yarn install --frozen-lockfile
 yarn build
 
 echo "Syncing to server..."
-rsync -avz --delete \
+rsync -avz --chmod=D755,F644 --delete \
   --exclude='.git' \
   --exclude='.svelte-kit' \
   --exclude='build/client/__MACOSX' \
@@ -25,11 +30,6 @@ rsync -avz --delete \
   "$HOST:$APP_DIR/"
 
 echo "Restarting application..."
-ssh -o StrictHostKeyChecking=accept-new "$HOST" 'bash -lc '"'"'
-  set -euo pipefail
-  cd "'"$APP_DIR"'"
-  pm2 restart sveltekit || pm2 start build/index.js --name sveltekit
-  pm2 save
-'"'"
+ssh "$HOST" 'systemctl restart esite && systemctl is-active --quiet esite'
 
 echo "Deployed!"
